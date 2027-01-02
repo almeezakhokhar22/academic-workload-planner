@@ -55,7 +55,7 @@ def test_invalid_token_rejected(app):
         assert decode_access_token("invalid.token.value") is None
 
 
-def test_token_lifetime_is_60_seconds(app):
+def test_token_lifetime_is_120_seconds(app):
     with app.app_context():
         token = generate_access_token(1)
 
@@ -66,4 +66,4 @@ def test_token_lifetime_is_60_seconds(app):
             options={"verify_exp": False}
         )
 
-        assert payload["exp"] - payload["iat"] == 60
+        assert payload["exp"] - payload["iat"] == 120
